@@ -6,7 +6,7 @@ zerops:
       prepareCommands:
         - docker pull ghcr.io/edward-tao-tech/nodejs:latest
       # start docker, --network=host needed
-      start: docker run --network=host edward-tao-tech/nodejs
+      start: docker run --network=host ghcr.io/edward-tao-tech/nodejs
 
       # what ports docker exposes
       # and whether it supports http traffic
