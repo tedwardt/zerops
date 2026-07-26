@@ -1,0 +1,15 @@
+zerops:
+  - setup: nodejs
+    run:
+      base: alpine/docker@26.1.5
+      # download and cache docker image
+      prepareCommands:
+        - docker image pull ghcr.io/edward-tao-tech/nodejs:latest
+      # start docker, --network=host needed
+      start: docker run --network=host edward-tao-tech/nodejs
+
+      # what ports docker exposes
+      # and whether it supports http traffic
+      ports:
+        - port: 8080
+          httpSupport: true
