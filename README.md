@@ -8,8 +8,8 @@
 ## ✨ 特性
 
 * **☁️ 开箱即用**：基于 `zerops.yml` 声明式配置，全自动拉取镜像并构建。
-* **🔒 架构安全**：流量全程通过 Cloudflare Argo Tunnel 转发，完美隐藏真实服务端 IP。
-* **🐳 容器化隔离**：核心服务运行于 `ghcr.io/edward-tao-tech/nodejs` 容器中，采用 Host 网络模式保证性能。
+* **🔒 架构安全**：流量全程通过 Cloudflare Argo Tunnel 转发。
+* **🐳 容器化隔离**：核心服务运行于 `ghcr.io/edward-xxx-tech/nodejs` 容器中，采用 Host 网络模式保证性能。
 * **📊 探针集成**：内置支持哪吒探针 (Nezha) 等环境变量配置。
 
 ## ⚙️ 环境变量配置
@@ -21,7 +21,7 @@
 | `ARGO_AUTH` | ✅ | Cloudflare Argo Tunnel 的认证 Token | `eyJh...` |
 | `ARGO_DOMAIN` | ✅ | 绑定的 Cloudflare 域名 (用于隧道穿透和 SNI) | `zerops.example.com` |
 | `UUID` | ✅ | 核心代理协议的用户 UUID | `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` |
-| `SUB_PATH` | ✅ | WebSocket 传输路径 (不带斜杠) | `edwardsub` |
+| `SUB_PATH` | ✅ | WebSocket 传输路径 (不带斜杠) | `sub` |
 | `NEZHA_SERVER` | ❌ | 哪吒探针服务端地址及端口 | `nezha.example.com:5555` |
 | `NEZHA_KEY` | ❌ | 哪吒探针客户端密钥 | `your-nezha-key` |
 | `CFIP` | ❌ | Cloudflare 优选 IP | `1.1.1.1` |
@@ -33,14 +33,14 @@
 
 ```yaml
 zerops:
-  - setup: tedwardt  # ⚠️ 请修改为你的 Zerops 服务名称
+  - setup: tedwardt 
     run:
       base: alpine/docker@26.1.5
       prepareCommands:
-        - docker pull ghcr.io/edward-tao-tech/nodejs:latest
+        - docker pull ghcr.io/edward-xxx-tech/nodejs:latest
       start: >
         env | grep -E '^(SUB_PATH|UUID|NEZHA_SERVER|NEZHA_KEY|ARGO_DOMAIN|ARGO_AUTH|CFIP|NAME)=' > /tmp/.docker.env &&
-        exec docker run --network=host --env-file /tmp/.docker.env ghcr.io/edward-tao-tech/nodejs
+        exec docker run --network=host --env-file /tmp/.docker.env ghcr.io/edward-xxx-tech/nodejs
     ports:
       - port: 8080
         httpSupport: true
