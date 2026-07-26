@@ -1,7 +1,7 @@
 
 ---
 
-# Zerops Proxy Node Deployment 🚀
+# Zerops Node Deployment 🚀
 
 本项目用于在 [zerops](https://app.zerops.io/) 云平台上自动化部署。通过集成 Cloudflare Argo Tunnel (`cloudflared`)，免公网 IP 部署，并原生支持 CDN 优选 IP。
 
