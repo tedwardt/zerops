@@ -6,7 +6,14 @@ zerops:
       prepareCommands:
         - docker pull ghcr.io/edward-tao-tech/nodejs:latest
       # start docker, --network=host needed
-      start: docker run --network=host ghcr.io/edward-tao-tech/nodejs
+      
+      start: "docker run --network=host 
+                  -e ARGO_AUTH="${ARGO_AUTH}" 
+                  -e ARGO_DOMAIN="${ARGO_DOMAIN}" 
+                  -e NEZHA_SERVER="${NEZHA_SERVER}" 
+                  -e NEZHA_KEY="${NEZHA_KEY}" 
+                  -e UUID="${UUID}" 
+                  ghcr.io/edward-tao-tech/nodejs"
 
       # what ports docker exposes
       # and whether it supports http traffic
